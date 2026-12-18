@@ -1,5 +1,5 @@
 const en = {
-  brand: 'Sinak Tools',
+  brand: 'Deli',
   topbar: 'Delivery to all 18 governorates · Cash on delivery',
   search: 'Search drills, pliers, REF number…',
   searchLabel: 'Search the catalogue',
@@ -41,7 +41,7 @@ const en = {
 export type MessageKey = keyof typeof en
 
 const ar: Record<MessageKey, string> = {
-  brand: 'عدد السنك',
+  brand: 'دلي',
   topbar: 'توصيل لكل المحافظات الـ18 · الدفع عند الاستلام',
   search: 'دوّر على دريل، كلاب، رقم REF…',
   searchLabel: 'البحث بالكتالوج',
