@@ -1,0 +1,26 @@
+# Production compose for the two front ends. The API and its database run from the Deli_Api repo.
+services:
+  store:
+    build: ./store
+    environment:
+      NUXT_PUBLIC_API_BASE: ${API_URL:?set API_URL to the public API address}
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+
+  admin:
+    build:
+      context: ./admin
+      args:
+        VITE_API_URL: ${API_URL:?set API_URL to the public API address}
+    ports:
+      - "5173:80"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 64m
