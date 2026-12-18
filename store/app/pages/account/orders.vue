@@ -68,7 +68,10 @@ useSeoMeta({ title: () => `${t('myOrders')} · ${t('brand')}`, robots: 'noindex'
         </ul>
 
         <footer class="order__foot">
-          <span class="muted small">{{ t('deliveryFee') }} <span class="mono">{{ formatIQD(o.deliveryPrice, locale) }}</span></span>
+          <span class="muted small">
+            {{ t('deliveryFee') }} <span class="mono">{{ formatIQD(o.deliveryPrice, locale) }}</span>
+            <template v-if="o.couponDiscount"> · {{ t('discount') }} <span class="mono">−{{ formatIQD(o.couponDiscount, locale) }}</span></template>
+          </span>
           <strong class="mono">{{ formatIQD(o.totalPrice, locale) }}</strong>
         </footer>
       </li>
