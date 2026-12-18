@@ -9,8 +9,8 @@
 @import '@fontsource/ibm-plex-mono/500.css';
 
 :root {
-  --yellow: #f2b400;
-  --yellow-deep: #d99e00;
+  --accent: #d7141a;
+  --accent-light: #ff5a5f;
   --ink: #1e1e1c;
   --ink-2: #3a3a36;
   --steel: #6e6c66;
@@ -126,7 +126,7 @@ p {
 }
 
 :focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 

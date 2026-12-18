@@ -222,8 +222,25 @@ useSeoMeta({
 
 /* Hero */
 .hero {
-  background: var(--yellow);
+  background: var(--accent);
+  color: var(--white);
   border-bottom: 2px solid var(--ink);
+}
+.hero :focus-visible {
+  outline-color: var(--white);
+}
+.hero .btn {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+}
+.hero .btn:hover {
+  background: transparent;
+  color: var(--white);
+}
+.hero .btn--ghost {
+  background: transparent;
+  color: var(--white);
 }
 .hero__grid {
   display: grid;
@@ -252,11 +269,13 @@ useSeoMeta({
   margin-top: 28px;
 }
 .hero .btn--ghost:hover {
-  color: var(--yellow);
+  background: var(--white);
+  color: var(--accent);
 }
 
 .plate {
   position: relative;
+  color: var(--ink);
   background: var(--paper);
   border: 2px solid var(--ink);
   display: grid;
@@ -310,7 +329,7 @@ useSeoMeta({
 }
 .plate__price {
   background: var(--ink);
-  color: var(--yellow);
+  color: var(--accent-light);
   padding: 4px 8px;
   white-space: nowrap;
 }
@@ -320,13 +339,13 @@ useSeoMeta({
   margin: 0;
   padding: 0;
   display: grid;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--white);
 }
 .perks li {
   display: flex;
   gap: 14px;
   padding: 18px 0;
-  border-bottom: 1px solid rgba(30, 30, 28, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
 }
 .perks li:last-child {
   border-bottom: 0;
@@ -341,7 +360,7 @@ useSeoMeta({
 }
 .perks p {
   font-size: 14px;
-  color: var(--ink-2);
+  opacity: 0.85;
 }
 
 /* Categories */
@@ -404,7 +423,7 @@ useSeoMeta({
   background: var(--ink);
   color: #e9e6dd;
   padding: 24px;
-  border-inline-start: 8px solid var(--yellow);
+  border-inline-start: 8px solid var(--accent);
 }
 .kit__name {
   font-size: 34px;
@@ -418,7 +437,7 @@ useSeoMeta({
 .kit__label {
   margin-top: 18px;
   font-size: 11px;
-  color: var(--yellow);
+  color: var(--accent-light);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -441,7 +460,7 @@ useSeoMeta({
 .kit__price {
   font-size: 20px;
   font-weight: 500;
-  color: var(--yellow);
+  color: var(--accent-light);
   white-space: nowrap;
 }
 
@@ -462,7 +481,7 @@ useSeoMeta({
 .stat__n {
   font-size: clamp(34px, 6vw, 56px);
   font-weight: 500;
-  color: var(--yellow);
+  color: var(--accent-light);
   line-height: 1;
 }
 .stat__label {
@@ -527,7 +546,7 @@ useSeoMeta({
   gap: 14px;
 }
 .review__stars {
-  color: var(--yellow-deep);
+  color: var(--accent);
   letter-spacing: 2px;
 }
 .dim {
@@ -630,7 +649,7 @@ useSeoMeta({
     padding: 22px 0 26px 20px;
   }
   .perks li + li {
-    border-inline-start: 1px solid rgba(30, 30, 28, 0.25);
+    border-inline-start: 1px solid rgba(255, 255, 255, 0.35);
     padding-inline-start: 20px;
   }
   .stats__grid {

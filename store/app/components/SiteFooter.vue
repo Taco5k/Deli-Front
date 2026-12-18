@@ -63,7 +63,7 @@ const year = new Date().getFullYear()
 }
 .footer__brand {
   font: 800 30px/1 var(--display);
-  color: var(--yellow);
+  color: var(--accent-light);
   text-transform: uppercase;
   margin-bottom: 12px;
 }
@@ -82,7 +82,7 @@ ul {
   gap: 8px;
 }
 a:hover {
-  color: var(--yellow);
+  color: var(--accent-light);
 }
 .footer__base {
   display: flex;

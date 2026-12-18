@@ -72,8 +72,8 @@ const stock = computed(() => props.item.availableQuantity ?? 0)
   position: absolute;
   top: 0;
   inset-inline-end: 0;
-  background: var(--red);
-  color: #fff;
+  background: var(--ink);
+  color: var(--white);
   font-size: 13px;
   font-weight: 500;
   padding: 5px 8px;
@@ -138,8 +138,9 @@ const stock = computed(() => props.item.availableQuantity ?? 0)
 .card__add {
   height: 38px;
   padding: 0 14px;
-  border: 2px solid var(--ink);
-  background: var(--yellow);
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: var(--white);
   font-weight: 600;
   font-size: 14px;
 }
@@ -149,8 +150,9 @@ const stock = computed(() => props.item.availableQuantity ?? 0)
   }
 }
 .card__add:hover {
+  border-color: var(--ink);
   background: var(--ink);
-  color: var(--yellow);
+  color: var(--accent-light);
 }
 .card__add:disabled {
   opacity: 0.4;

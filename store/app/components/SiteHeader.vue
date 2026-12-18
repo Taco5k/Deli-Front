@@ -75,7 +75,7 @@ function search() {
 .topbar__lang {
   background: none;
   border: 0;
-  color: var(--yellow);
+  color: var(--accent-light);
   font-weight: 600;
   padding: 4px 0;
   flex: none;
@@ -99,14 +99,14 @@ function search() {
 .logo__mark {
   width: 30px;
   height: 30px;
-  background: var(--yellow);
+  background: var(--accent);
   display: grid;
   place-items: center;
 }
 .logo__mark span {
   width: 12px;
   height: 12px;
-  background: var(--ink);
+  background: var(--white);
 }
 .logo__word {
   font: 800 28px/1 var(--display);
@@ -136,13 +136,14 @@ function search() {
   outline: none;
 }
 .search:focus-within {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 .search button {
   width: 52px;
   border: 0;
-  background: var(--yellow);
+  background: var(--accent);
+  color: var(--white);
   display: grid;
   place-items: center;
 }
@@ -171,7 +172,7 @@ function search() {
   display: grid;
   place-items: center;
   background: var(--ink);
-  color: var(--yellow);
+  color: var(--accent-light);
   font-size: 13px;
 }
 
@@ -196,7 +197,7 @@ function search() {
   border-bottom: 3px solid transparent;
 }
 .cats__in a:hover {
-  border-color: var(--yellow);
+  border-color: var(--accent);
   color: var(--ink);
 }
 
