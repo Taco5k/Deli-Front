@@ -51,9 +51,12 @@ export async function backdate(orders: OrderTimeline[], users: UserDate[], revie
         [o.id, ts(o.placed), ts(o.accepted), ts(o.pickedUp), ts(o.delivering), ts(o.delivered), ts(o.canceled), ts(o.rejected)],
       )
       await db.query('UPDATE "OrderItems" SET "CreationDate" = $2 WHERE "OrderId" = $1', [o.id, ts(o.placed)])
+      // The API puts today's date in the order number (yyyyMMdd + sequence), so move it to the placed date too.
+      const number = o.placed.toISOString().slice(0, 10).replaceAll('-', '') + o.number.slice(8)
+      await db.query('UPDATE "Orders" SET "OrderNumber" = $2 WHERE "Id" = $1', [o.id, number])
       if (o.delivered)
-        await db.query('UPDATE "Transactions" SET "CreationDate" = $2 WHERE "Description" = $1', [
-          `Order ${o.number} Delivered`, ts(o.delivered),
+        await db.query('UPDATE "Transactions" SET "CreationDate" = $2, "Description" = $3 WHERE "Description" = $1', [
+          `Order ${o.number} Delivered`, ts(o.delivered), `Order ${number} Delivered`,
         ])
     }
     for (const u of users) {
