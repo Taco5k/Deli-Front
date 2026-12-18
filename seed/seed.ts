@@ -1,34 +1,22 @@
 // Fills a fresh API database with demo content through the public API.
-// Usage: API_URL=http://localhost:5152 ADMIN_EMAIL=... ADMIN_PASSWORD=... npm run seed
+// Usage: API_URL=http://localhost:5152 DATABASE_URL=postgres://... ADMIN_EMAIL=... ADMIN_PASSWORD=... npm run seed
 import { bundles, categories } from './catalog.ts'
 import { content } from './content.ts'
+import { login as loginAs, request } from './api.ts'
+import { seedPeopleAndOrders } from './orders.ts'
+import { grantRolePermissions } from './roles.ts'
 
-const API = process.env.API_URL ?? 'http://localhost:5152'
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL ?? 'admin@example.com'
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? '12345678'
 const STOCK_EMAIL = 'stock@example.com'
-const STOCK_PASSWORD = process.env.DEMO_PASSWORD ?? 'demo1234'
+const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? 'demo1234'
 
 let token = ''
 
-async function call<T = any>(method: string, path: string, body?: unknown): Promise<T> {
-  const res = await fetch(API + path, {
-    method,
-    headers: {
-      'content-type': 'application/json',
-      'accept-language': 'en',
-      ...(token ? { authorization: `Bearer ${token}` } : {}),
-    },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  })
-  const text = await res.text()
-  if (!res.ok) throw new Error(`${method} ${path} -> ${res.status}: ${text.slice(0, 300)}`)
-  return text ? JSON.parse(text) : (undefined as T)
-}
+const call = <T = any>(method: string, path: string, body?: unknown) => request<T>(token, method, path, body)
 
 async function login(email: string, password: string) {
-  token = ''
-  const user = await call('POST', '/api/login', { email, password })
+  const user = await loginAs(email, password)
   token = user.token
   return user
 }
@@ -50,10 +38,10 @@ async function main() {
     governorateId: baghdad.id, latitude: 33.3337, longitude: 44.4041,
   })
   await call('POST', '/api/createadmin', {
-    email: STOCK_EMAIL, password: STOCK_PASSWORD, fullName: 'Mustafa Kareem',
+    email: STOCK_EMAIL, password: DEMO_PASSWORD, fullName: 'Mustafa Kareem',
     roleId: admin.roleId, inventoryId: warehouse.id,
   })
-  await login(STOCK_EMAIL, STOCK_PASSWORD)
+  await login(STOCK_EMAIL, DEMO_PASSWORD)
 
   const itemIds = new Map<string, string>()
   for (const cat of categories) {
@@ -104,6 +92,11 @@ async function main() {
   for (const p of content.partners) await call('POST', '/api/partners', p)
   for (const n of content.news) await call('POST', '/api/news', n)
   for (const q of content.questions) await call('POST', '/api/questions', q)
+
+  await grantRolePermissions(token)
+  const adminToken = token
+  const stock = await loginAs(STOCK_EMAIL, DEMO_PASSWORD)
+  await seedPeopleAndOrders({ adminToken, stockToken: stock.token, password: DEMO_PASSWORD })
 
   console.log('Seed finished.')
 }
