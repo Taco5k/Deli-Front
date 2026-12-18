@@ -1,6 +1,8 @@
 # Deli Web
 
-The customer store and the admin dashboard for Deli, a Baghdad tool shop, built on top of the [Deli API](https://github.com/Taco5k/Deli_Api).
+The customer store and the admin dashboard for Deli, a Baghdad tool shop, built on top of the [Deli API](https://github.com/Taco5k/Deli-API).
+
+> Unofficial portfolio demo. Deli is a real tool brand; this project is not affiliated with or endorsed by it, and all products, prices, customers and orders are made up.
 
 ## Live demo
 
@@ -74,7 +76,7 @@ Both front ends talk to the same REST API. The store and the admin are separate 
 
 ## Quick start
 
-You need Docker, Node 22 and a running Deli API with its database (see the [Deli API](https://github.com/Taco5k/Deli_Api) README).
+You need Docker, Node 22 and a running Deli API with its database (see the [Deli API](https://github.com/Taco5k/Deli-API) README).
 
 ```bash
 cp .env.example .env        # point API_URL at the API
