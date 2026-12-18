@@ -1,3 +1,10 @@
+export type Paged<T> = {
+  data: T[]
+  pagesCount: number
+  currentPage: number
+  totalCount: number
+}
+
 export type Item = {
   id: string
   name: string
@@ -12,6 +19,8 @@ export type Item = {
   reviewsCount: number | null
   availableQuantity: number | null
   categoryName: string | null
+  categoryId: string | null
+  description?: string | null
 }
 
 export type Category = {

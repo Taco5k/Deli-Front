@@ -1,0 +1,55 @@
+.field {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.field input,
+.field select,
+.field textarea {
+  height: 46px;
+  border: 1px solid var(--ink);
+  background: var(--white);
+  padding: 0 12px;
+  font: inherit;
+  font-weight: 400;
+  width: 100%;
+  border-radius: 0;
+}
+.field textarea {
+  height: auto;
+  padding: 10px 12px;
+  resize: vertical;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 0;
+}
+.form-error {
+  background: #fdecec;
+  border-inline-start: 4px solid var(--accent);
+  padding: 10px 12px;
+  font-size: 14px;
+}
+.btn--accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+  justify-content: center;
+}
+.btn--accent:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+.btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.text-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}

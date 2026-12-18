@@ -126,7 +126,7 @@ useSeoMeta({
     <section v-if="kits?.data.length" class="wrap block" aria-labelledby="kits">
       <SectionHead id="kits" :title="t('bundles')" :note="t('bundlesNote')" to="/kits" />
       <div class="kits">
-        <NuxtLink v-for="k in kits.data" :key="k.id" :to="`/kits/${k.id}`" class="kit">
+        <NuxtLink v-for="k in kits.data" :key="k.id" to="/kits" class="kit">
           <div class="kit__text">
             <h3 class="kit__name">{{ k.name }}</h3>
             <p class="kit__desc">{{ k.description }}</p>

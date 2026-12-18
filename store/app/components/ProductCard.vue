@@ -3,6 +3,17 @@ import type { Item } from '~/utils/types'
 
 const props = defineProps<{ item: Item }>()
 const { t, locale } = useLocale()
+const cart = useCart()
+const toast = useToast()
+
+async function add() {
+  try {
+    await cart.add(props.item.id)
+    if (useAuth().isLoggedIn.value) toast.show(t('added'))
+  } catch (e) {
+    toast.show((e as Error).message, 'error')
+  }
+}
 
 const onSale = computed(() => props.item.salePrice != null && props.item.salePrice < (props.item.price ?? 0))
 const stock = computed(() => props.item.availableQuantity ?? 0)
@@ -28,7 +39,7 @@ const stock = computed(() => props.item.availableQuantity ?? 0)
           <span>{{ formatIQD(onSale ? item.salePrice : item.price, locale) }}</span>
           <s v-if="onSale">{{ formatIQD(item.price, locale) }}</s>
         </p>
-        <button class="card__add" type="button" :disabled="stock === 0" :aria-label="t('addLabel', { name: item.name })">
+        <button class="card__add" type="button" :disabled="stock === 0 || cart.busy.value === item.id" @click="add" :aria-label="t('addLabel', { name: item.name })">
           {{ t('add') }}
         </button>
       </div>

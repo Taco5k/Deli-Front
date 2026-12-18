@@ -21,7 +21,7 @@
 
   --display: 'Barlow Condensed', 'IBM Plex Sans Arabic', sans-serif;
   --body: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --mono: 'IBM Plex Mono', 'IBM Plex Sans Arabic', ui-monospace, monospace;
 
   --wrap: 1240px;
 }
@@ -29,6 +29,11 @@
 [dir='rtl'] {
   --display: 'IBM Plex Sans Arabic', sans-serif;
   --body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+
+/* Letter spacing breaks the joins between Arabic letters. */
+[dir='rtl'] * {
+  letter-spacing: 0 !important;
 }
 
 *,

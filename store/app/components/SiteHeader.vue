@@ -2,6 +2,14 @@
 import type { Category, Paged } from '~/utils/types'
 
 const { t, toggle } = useLocale()
+const { user, isLoggedIn, logout } = useAuth()
+const { count } = useCart()
+const firstName = computed(() => user.value?.fullName?.split(' ')[0] ?? '')
+
+function signOut() {
+  logout()
+  navigateTo('/')
+}
 const { data: cats } = useApi<Paged<Category>>('/api/categories', {
   key: 'nav-categories',
   query: { PageNumber: 1, PageSize: 12 },
@@ -38,10 +46,19 @@ function search() {
       </form>
 
       <nav class="actions" aria-label="Account">
-        <NuxtLink to="/login" class="actions__link">{{ t('account') }}</NuxtLink>
+        <template v-if="isLoggedIn">
+          <NuxtLink to="/account/orders" class="actions__link">{{ t('myOrders') }}</NuxtLink>
+          <button type="button" class="actions__link actions__out" :title="t('signOut')" @click="signOut">
+            {{ t('signOut') }}<span class="visually-hidden"> ({{ firstName }})</span>
+          </button>
+        </template>
+        <NuxtLink v-else to="/login" class="actions__link">{{ t('account') }}</NuxtLink>
         <NuxtLink to="/cart" class="actions__cart">
           {{ t('cart') }}
-          <span class="actions__count mono">0</span>
+          <ClientOnly>
+            <span class="actions__count mono" aria-live="polite">{{ count }}</span>
+            <template #fallback><span class="actions__count mono">0</span></template>
+          </ClientOnly>
         </NuxtLink>
       </nav>
     </div>
@@ -153,8 +170,16 @@ function search() {
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   font-weight: 600;
+  font-size: 14px;
+}
+.actions__out {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-weight: 600;
+  color: var(--steel);
 }
 .actions__link:hover {
   text-decoration: underline;

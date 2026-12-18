@@ -2,7 +2,13 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
-  css: ['~/assets/css/main.css'],
+  css: ['~/assets/css/main.css', '~/assets/css/forms.css'],
+  // Private pages depend on the signed-in user's cart and orders, so they render in the browser only.
+  routeRules: {
+    '/cart': { ssr: false },
+    '/checkout': { ssr: false },
+    '/account/**': { ssr: false },
+  },
   runtimeConfig: {
     public: {
       apiBase: 'http://localhost:5152',
