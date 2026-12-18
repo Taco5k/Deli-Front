@@ -7,7 +7,9 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "typecheck": "nuxi typecheck"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.1",
@@ -19,7 +21,10 @@
     "vue-router": "^5.5.3"
   },
   "devDependencies": {
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.13.0",
     "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
     "vue-tsc": "^3.4.3"
   }
 }

@@ -39,7 +39,7 @@ const stock = computed(() => props.item.availableQuantity ?? 0)
           <span>{{ formatIQD(onSale ? item.salePrice : item.price, locale) }}</span>
           <s v-if="onSale">{{ formatIQD(item.price, locale) }}</s>
         </p>
-        <button class="card__add" type="button" :disabled="stock === 0 || cart.busy.value === item.id" @click="add" :aria-label="t('addLabel', { name: item.name })">
+        <button class="card__add" type="button" :disabled="stock === 0 || cart.busy.value === item.id" :aria-label="t('addLabel', { name: item.name })" @click="add">
           {{ t('add') }}
         </button>
       </div>
