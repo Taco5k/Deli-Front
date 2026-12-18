@@ -171,6 +171,13 @@ p {
 .table-wrap {
   overflow-x: auto;
 }
+/* On phones the table scrolls sideways instead of squeezing every cell into a tall column. */
+.table-wrap table {
+  min-width: 680px;
+}
+.table-wrap td {
+  white-space: nowrap;
+}
 table {
   width: 100%;
   border-collapse: collapse;
