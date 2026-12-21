@@ -6,7 +6,9 @@ The customer store and the admin dashboard for Deli, a Baghdad tool shop, built 
 
 ## Live demo
 
-Coming soon: `shop.taco5k.site` (store) and `shop-admin.taco5k.site` (admin). Demo data resets every night.
+- Store: https://deli.taco5k.site
+- Admin: https://deli-admin.taco5k.site
+- API docs: https://deli-api.taco5k.site/swagger (basic auth `demo` / `demo`)
 
 | App | Role | Email | Password |
 | --- | --- | --- | --- |
